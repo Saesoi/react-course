@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+        .blue-bg{
+            background-color: rgb(0, 123, 255);
+            border: none;
+            padding: 10px 12px;
+            margin: 10px 4px 0 0;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+ 
+      function App(){
+        return (
+          <>
+            <p>Hello, welcome to my website</p>
+            <LoginForm />
+          </>
+          
+        )
+      }      
+
+      function LoginForm(){
+        const [ showPassword, setShowPassword] = React.useState(true);
+
+        function changeShowHide(){
+            setShowPassword(!showPassword);
+        }
+        return(
+          <>
+            <div>
+              <input placeholder="username" size="30"/> 
+            </div>
+            <div>
+            <input placeholder="password" type={showPassword ? "password" : "text"} size="30"/> 
+            <button onClick={changeShowHide}>Show</button>
+            </div>
+
+            <button className="blue-bg">Login</button>
+            <button className="blue-bg">Sign up</button>
+          </>
+        )
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
